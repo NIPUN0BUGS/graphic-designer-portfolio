@@ -8,7 +8,8 @@ const samples = [
     title: "Standard Network System Design and Implementation",
     description: "A technical networking report covering enterprise network architecture, protocols, VLANs, security, implementation and testing.",
     file: "/sample-documents/BTEC%20-%20Assignment-Networking%20-%20B20.docx",
-    format: "DOCX",
+    previewFile: "/sample-documents/BTEC%20-%20Assignment-Networking%20-%20B20.pdf",
+    format: "DOCX + PDF",
     action: "Download Word document",
     tags: ["Networking", "System design"]
   },
@@ -58,12 +59,15 @@ export default function AcademicWriting() {
           <h3>{sample.title}</h3>
           <p>{sample.description}</p>
           <div className="academic-tags">{sample.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-          <a className="academic-read-button" href={sample.file} target="_blank" rel="noreferrer" download={sample.format === "DOCX" ? true : undefined}>
-            {sample.action} <span>↗</span>
-          </a>
+          <div className="academic-actions">
+            {sample.previewFile && <a className="academic-read-button" href={sample.previewFile} target="_blank" rel="noreferrer">View PDF <span>↗</span></a>}
+            <a className={sample.previewFile ? "academic-download-button" : "academic-read-button"} href={sample.file} target="_blank" rel="noreferrer" download={sample.file.endsWith(".docx") ? true : undefined}>
+              {sample.action} <span>↗</span>
+            </a>
+          </div>
         </div>
       </motion.article>)}
     </div>
-    <p className="academic-disclaimer">These links open the uploaded source documents. Please note that Word documents may download rather than display in the browser. Only share work you have permission to publish.</p>
+    <p className="academic-disclaimer">PDF samples open in the browser for reading. Word documents download as editable files. Only share work you have permission to publish.</p>
   </AnimatedSection>;
 }
