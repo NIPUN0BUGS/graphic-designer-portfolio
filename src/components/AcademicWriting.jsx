@@ -1,37 +1,69 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import AnimatedSection from "./AnimatedSection.jsx";
 
 const samples = [
-  { id:"01", type:"Academic essay", title:"The Role of Digital Technology in Modern Education", pages:"Sample · 4 sections", tags:["Essay","Education"], abstract:"An illustrative academic essay preview exploring how digital tools influence teaching, learning access and student engagement.", sections:[["Introduction","Digital technology has become an increasingly visible part of modern education. Learning platforms, digital libraries and collaborative tools have changed how students access information and how educators organise learning experiences. This sample introduces the topic and establishes a balanced discussion of its opportunities and limitations."],["Benefits for teaching and learning","Digital resources can support flexible access to learning materials, encourage collaboration and provide opportunities for students to practise at their own pace. For educators, digital platforms can simplify the distribution of resources and make feedback more timely. These benefits depend on suitable infrastructure, thoughtful lesson design and support for users."],["Challenges and considerations","Unequal access to devices and reliable connectivity can widen existing educational differences. Privacy, information quality and distraction also require attention. Technology should therefore be selected according to learning objectives rather than used simply because it is available."],["Conclusion","Digital technology can strengthen modern education when it is introduced with clear educational goals and equitable access. A balanced approach combines useful digital resources with effective teaching, critical thinking and human interaction."]]},
-  { id:"02", type:"Research proposal", title:"Exploring Student Engagement in Online Learning", pages:"Sample · Proposal structure", tags:["Research","Proposal"], abstract:"An illustrative proposal layout showing a research background, problem statement, objectives and methodology.", sections:[["Background","Online learning has become an important part of education delivery. Understanding the factors that influence student engagement can help institutions improve the design and support of online learning experiences."],["Research problem","Students may experience different levels of participation, motivation and interaction in online learning environments. This proposed study would explore factors associated with engagement within a defined student population."],["Objectives and research questions","The proposed objectives are to identify common engagement factors, explore students’ experiences and examine how learning support relates to participation. Research questions would be refined after reviewing relevant literature and defining the study context."],["Proposed methodology","A suitable study could use a descriptive mixed-methods design, combining a structured questionnaire with a small number of follow-up interviews. The final method, sample size, ethical process and analysis plan should be determined according to institutional requirements and supervisor guidance."]]},
-  { id:"03", type:"Academic report", title:"A Structured Approach to Project Management", pages:"Sample · Report structure", tags:["Report","Project work"], abstract:"An illustrative report preview with a clear executive summary, discussion and recommendations.", sections:[["Executive summary","This sample report demonstrates a concise structure for presenting a project-management topic. It outlines the importance of defining objectives, allocating responsibilities, monitoring progress and communicating changes."],["Discussion","A structured project approach helps teams clarify scope, identify dependencies and coordinate work. Planning tools can make responsibilities visible, while regular reviews help teams respond to risks and changing requirements."],["Recommendations","Define measurable objectives at the start, maintain a realistic schedule, assign clear ownership and review risks throughout delivery. Keep stakeholders informed through concise progress updates."],["Conclusion","Project outcomes are supported by clear planning, communication and continuous monitoring. The approach should be adapted to the scale, complexity and context of each project."]]}
+  {
+    id: "01",
+    type: "BTEC · Networking",
+    title: "Standard Network System Design and Implementation",
+    description: "A technical networking report covering enterprise network architecture, protocols, VLANs, security, implementation and testing.",
+    file: "/sample-documents/BTEC%20-%20Assignment-Networking%20-%20B20.docx",
+    format: "DOCX",
+    action: "Download Word document",
+    tags: ["Networking", "System design"]
+  },
+  {
+    id: "02",
+    type: "COM713 · Algorithms",
+    title: "Traffic-Aware Smart Waste Collection Algorithm",
+    description: "An algorithm report covering problem analysis, solution design, Python implementation, testing and complexity.",
+    file: "/sample-documents/COM713_Part2_Algorithm_Report.pdf",
+    format: "PDF",
+    action: "Read full report",
+    tags: ["Algorithms", "Python"]
+  },
+  {
+    id: "03",
+    type: "CINEC · Design report",
+    title: "Campus Hostel Design Report",
+    description: "A design report featuring architectural planning, floor plans, elevations and 3D massing / BIM documentation.",
+    file: "/sample-documents/CINEC_Hostel_Design_Report_f.pdf",
+    format: "PDF",
+    action: "Read full report",
+    tags: ["Architecture", "BIM"]
+  }
 ];
 
-function DocumentReader({ sample, onClose }) {
-  return <AnimatePresence>{sample && <motion.div className="academic-reader-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={onClose}>
-    <motion.div className="academic-reader" role="dialog" aria-modal="true" aria-label={sample.title} initial={{y:24,opacity:0,scale:.98}} animate={{y:0,opacity:1,scale:1}} exit={{y:18,opacity:0}} transition={{duration:.22}} onClick={e=>e.stopPropagation()}>
-      <header className="academic-reader-toolbar"><div><span className="reader-file-icon">DOC</span><div><strong>{sample.title}</strong><small>{sample.type} · Illustrative sample</small></div></div><button onClick={onClose} aria-label="Close document">×</button></header>
-      <div className="academic-reader-scroll"><article className="academic-paper">
-        <div className="paper-kicker">ACADEMIC WRITING · SAMPLE DOCUMENT</div><h1>{sample.title}</h1><p className="paper-meta">Illustrative portfolio sample · For format demonstration</p><div className="paper-rule"/>
-        {sample.sections.map(([heading,body],i)=><section key={heading}><h2>{i+1}. {heading}</h2><p>{body}</p></section>)}
-        <div className="paper-end">— END OF SAMPLE —</div>
-      </article></div>
-      <footer className="academic-reader-footer"><span>Preview only · Not a submitted or published academic paper</span><button onClick={onClose}>Close preview</button></footer>
-    </motion.div>
-  </motion.div>}</AnimatePresence>;
-}
-
 export default function AcademicWriting() {
-  const [active,setActive]=useState(null);
-  return <><AnimatedSection className="academic-section section-wrap" id="academic-writing">
-    <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> ACADEMIC WRITING & DOCUMENTATION</div><h2>Words with <span className="gradient-text">purpose.</span></h2></div><p>Structured writing, clear explanations and carefully organised documents for academic and professional contexts.</p></div>
-    <div className="academic-intro"><div><span className="academic-live-dot"/> DOCUMENT LIBRARY</div><span>SELECT A SAMPLE TO READ</span></div>
-    <div className="academic-grid">{samples.map((sample,i)=><motion.article className="academic-card" key={sample.id} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.4,delay:i*.07}} whileHover={{y:-5}}>
-      <div className="academic-card-top"><span>SAMPLE DOCUMENT {sample.id}</span><span className="academic-doc-badge">DOC</span></div>
-      <div className="academic-cover"><div className="academic-cover-sheet"><span>ACADEMIC WRITING</span><div className="academic-cover-lines"/><strong>{sample.title}</strong><i/><small>NIPUN SAMARAKOON · SAMPLE PREVIEW</small></div></div>
-      <div className="academic-card-copy"><span className="academic-type">{sample.type}</span><h3>{sample.title}</h3><p>{sample.abstract}</p><div className="academic-tags">{sample.tags.map(tag=><span key={tag}>{tag}</span>)}</div><button className="academic-read-button" onClick={()=>setActive(sample)}>Read sample document <span>↗</span></button></div>
-    </motion.article>)}</div>
-    <p className="academic-disclaimer">These are illustrative sample documents created to demonstrate the document-viewing experience. They are not represented as completed client work or formal academic submissions.</p>
-  </AnimatedSection><DocumentReader sample={active} onClose={()=>setActive(null)}/></>;
+  return <AnimatedSection className="academic-section section-wrap" id="academic-writing">
+    <div className="section-heading">
+      <div><div className="eyebrow"><span className="eyebrow-line" /> ACADEMIC WRITING & DOCUMENTATION</div><h2>Words with <span className="gradient-text">purpose.</span></h2></div>
+      <p>Selected academic and technical work, presented as individual documents you can open and review.</p>
+    </div>
+    <div className="academic-intro"><div><span className="academic-live-dot" /> DOCUMENT LIBRARY</div><span>SELECT A DOCUMENT TO VIEW</span></div>
+    <div className="academic-grid">
+      {samples.map((sample, i) => <motion.article className="academic-card" key={sample.id} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.4,delay:i*.07}} whileHover={{y:-5}}>
+        <div className="academic-card-top"><span>PORTFOLIO SAMPLE {sample.id}</span><span className="academic-doc-badge">{sample.format}</span></div>
+        <div className="academic-cover">
+          <div className="academic-cover-sheet">
+            <span>NIPUN SAMARAKOON · DOCUMENT SAMPLE</span>
+            <div className="academic-cover-lines" />
+            <strong>{sample.title}</strong>
+            <i />
+            <small>{sample.type.toUpperCase()}</small>
+          </div>
+        </div>
+        <div className="academic-card-copy">
+          <span className="academic-type">{sample.type}</span>
+          <h3>{sample.title}</h3>
+          <p>{sample.description}</p>
+          <div className="academic-tags">{sample.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+          <a className="academic-read-button" href={sample.file} target="_blank" rel="noreferrer" download={sample.format === "DOCX" ? true : undefined}>
+            {sample.action} <span>↗</span>
+          </a>
+        </div>
+      </motion.article>)}
+    </div>
+    <p className="academic-disclaimer">These links open the uploaded source documents. Please note that Word documents may download rather than display in the browser. Only share work you have permission to publish.</p>
+  </AnimatedSection>;
 }
