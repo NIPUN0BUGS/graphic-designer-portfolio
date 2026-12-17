@@ -221,3 +221,8 @@ body::after{animation:none;opacity:.09}
 .video-card h3{margin:8px 0 3px;font:700 14px Manrope;color:var(--text)}
 .video-card{min-width:0}
 .video-card video:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+.academic-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.academic-actions .academic-read-button,.academic-actions .academic-download-button{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 1 130px;text-decoration:none;cursor:pointer}
+.academic-download-button{padding:12px 14px;border:1px solid #4bd8f244;color:#b9c9dc;font-size:10px;font-weight:700;background:#4bd8f20a}
+.academic-download-button:hover{border-color:var(--cyan);color:var(--cyan)}
