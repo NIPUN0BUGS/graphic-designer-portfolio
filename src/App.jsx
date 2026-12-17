@@ -13,6 +13,7 @@ import IntroLoader from "./components/IntroLoader.jsx";
 import CustomCursor from "./components/CustomCursor.jsx";
 import VideoShowcase from "./components/VideoShowcase.jsx";
 import Testimonials from "./components/Testimonials.jsx";
+import AcademicWriting from "./components/AcademicWriting.jsx";
 
 export default function App() {
   const [selected, setSelected] = useState(null);
@@ -29,7 +30,7 @@ export default function App() {
     <motion.div className="scroll-progress" style={{ scaleX }} />
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <Navbar />
-    <main><Hero /><About /><Portfolio onOpen={setSelected} /><SoftwareProjects /><VideoShowcase /><Testimonials /><Services /><Contact /></main>
+    <main><Hero /><About /><Portfolio onOpen={setSelected} /><SoftwareProjects /><AcademicWriting /><VideoShowcase /><Testimonials /><Services /><Contact /></main>
     <Footer />
     <Lightbox project={selected} onClose={() => setSelected(null)} />
   </>;
