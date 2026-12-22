@@ -26,7 +26,7 @@ export default function Contact(){
         <button className="button button-primary inquiry-submit" type="submit">Prepare email inquiry ↗</button>
       </form>
       <p className="inquiry-note">This opens your email app with the inquiry details ready to send.</p>
-      <div className="contact-actions"><MagneticLink className="button button-secondary" href="tel:+94761011631">Call +94 76 1011 631</MagneticLink><MagneticLink className="button button-secondary" href="https://www.linkedin.com/in/nipun-samarakoon-bb812b203/" target="_blank" rel="noreferrer">LinkedIn ↗</MagneticLink><MagneticLink className="button button-secondary" href="https://github.com/NIPUN0BUGS">GitHub ↗</MagneticLink></div>
+      <div className="contact-actions"><a className="button button-primary whatsapp-button" href={"https://wa.me/94761011631?text="+encodeURIComponent("Hi Nipun, I found your portfolio and would like to discuss a project.")} target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a><MagneticLink className="button button-secondary" href="tel:+94761011631">Call +94 76 1011 631</MagneticLink><MagneticLink className="button button-secondary" href="https://www.linkedin.com/in/nipun-samarakoon-bb812b203/" target="_blank" rel="noreferrer">LinkedIn ↗</MagneticLink><MagneticLink className="button button-secondary" href="https://github.com/NIPUN0BUGS">GitHub ↗</MagneticLink></div>
       <div className="contact-details"><a href="mailto:nipunsanjulasamarakoon@gmail.com">nipunsanjulasamarakoon@gmail.com</a><a href="tel:+94761011631">+94 76 1011 631</a></div>
       <div className="contact-foot"><span>BASED IN SRI LANKA</span><span>CREATIVE · PURPOSEFUL · DETAIL-DRIVEN</span></div>
     </motion.div>
