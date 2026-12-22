@@ -30,7 +30,17 @@ export default function App() {
     <motion.div className="scroll-progress" style={{ scaleX }} />
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <Navbar />
-    <main><Hero /><About /><Portfolio onOpen={setSelected} /><SoftwareProjects /><AcademicWriting /><VideoShowcase /><Testimonials /><Services /><Contact /></main>
+    <main>
+      <Hero />
+      <Portfolio onOpen={setSelected} />
+      <SoftwareProjects />
+      <VideoShowcase />
+      <AcademicWriting />
+      <About />
+      <Testimonials />
+      <Services />
+      <Contact />
+    </main>
     <Footer />
     <Lightbox project={selected} onClose={() => setSelected(null)} />
   </>;
