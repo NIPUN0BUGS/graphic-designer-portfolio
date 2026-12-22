@@ -590,3 +590,57 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .video-player-wrap video{display:block;width:100%;height:100%;object-fit:cover;background:#101216}
 @media(max-width:760px){.case-card>img{height:210px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body::before{animation:none}}
+
+
+/* Gallery typography alignment: keep labels and controls on a consistent baseline */
+.gallery-controls{
+  min-height:42px;
+  align-items:center;
+  gap:18px;
+}
+.gallery-controls>span{
+  display:flex;
+  align-items:center;
+  min-height:42px;
+  margin:0;
+  padding:0;
+  line-height:1;
+  font-family:"DM Sans",sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  white-space:nowrap;
+}
+.gallery-controls>div{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:42px;
+}
+.gallery-controls button{
+  flex:0 0 42px;
+  padding:0;
+  line-height:1;
+  font-family:Arial,sans-serif;
+  font-weight:400;
+}
+.gallery-hint{
+  min-height:18px;
+  align-items:center;
+  line-height:1;
+}
+.gallery-hint>span{
+  display:inline-flex;
+  align-items:center;
+  line-height:1;
+  margin:0;
+}
+.gallery-hint-line{
+  flex:0 0 90px;
+}
+@media(max-width:420px){
+  .gallery-controls>span{font-size:9px;letter-spacing:.13em}
+  .gallery-controls button{flex-basis:38px;width:38px;height:38px}
+  .gallery-controls>div{min-height:38px}
+}
