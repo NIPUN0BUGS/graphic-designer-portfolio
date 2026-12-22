@@ -644,3 +644,56 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .gallery-controls button{flex-basis:38px;width:38px;height:38px}
   .gallery-controls>div{min-height:38px}
 }
+
+
+/* Gallery card captions: consistent title/category alignment across every slide */
+.gallery-rail .project-info{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:14px;
+  min-height:76px;
+  padding:18px 2px 8px;
+}
+.gallery-rail .project-info>div{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+}
+.gallery-rail .project-info h3{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  min-height:22px;
+  max-height:44px;
+  margin:0;
+  font-size:15px;
+  line-height:1.45;
+  letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+}
+.gallery-rail .project-info p{
+  margin:0;
+  min-height:16px;
+  font-size:10px;
+  line-height:1.5;
+  color:#98a8bc;
+}
+.gallery-rail .project-number{
+  padding-top:3px;
+  line-height:1.4;
+  white-space:nowrap;
+}
+.gallery-hint{
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid rgba(154,186,220,.10);
+}
+@media(max-width:600px){
+  .gallery-rail .project-info{min-height:72px;padding-top:15px}
+  .gallery-rail .project-info h3{font-size:14px}
+  .gallery-rail .project-info p{font-size:10px}
+}
