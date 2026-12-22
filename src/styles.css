@@ -226,3 +226,127 @@ body::after{animation:none;opacity:.09}
 .academic-actions .academic-read-button,.academic-actions .academic-download-button{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 1 130px;text-decoration:none;cursor:pointer}
 .academic-download-button{padding:12px 14px;border:1px solid #4bd8f244;color:#b9c9dc;font-size:10px;font-weight:700;background:#4bd8f20a}
 .academic-download-button:hover{border-color:var(--cyan);color:var(--cyan)}
+
+
+/* =========================================================
+   LIQUID GLASS 2.0 — site-wide structured glass layer
+   Contrast-first dark glass surfaces with restrained blur.
+   ========================================================= */
+:root{
+  --glass-bg:rgba(12,28,48,.76);
+  --glass-bg-strong:rgba(8,20,36,.9);
+  --glass-bg-soft:rgba(18,43,68,.58);
+  --glass-border:rgba(160,213,245,.22);
+  --glass-highlight:rgba(222,245,255,.12);
+  --glass-shadow:0 18px 55px rgba(0,5,18,.32),inset 0 1px 0 rgba(235,249,255,.09);
+  --glass-blur:18px;
+}
+body{
+  background-color:#071526;
+  color:#f5f8ff;
+}
+.site-header{
+  background:rgba(5,17,32,.76)!important;
+  border:1px solid rgba(164,216,245,.18)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+.site-header a,.site-header button{color:#f4f8ff}
+.site-header a:hover,.site-header a[aria-current="page"]{color:#70e5ff}
+section:not(.hero-section){
+  position:relative;
+}
+.project-card,.software-card,.academic-card,.video-card,.service-card,
+.testimonial-card,.journey-card,.about-panel,.contact-card,.contact-form,
+.video-empty,.academic-reader,.lightbox-content,.intro-loader-card,
+.service-item,.software-project-card{
+  background:linear-gradient(145deg,rgba(21,48,75,.78),rgba(7,20,37,.84))!important;
+  border:1px solid var(--glass-border)!important;
+  box-shadow:var(--glass-shadow)!important;
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(140%);
+}
+.project-card,.software-card,.academic-card,.video-card,.service-card,
+.testimonial-card,.journey-card,.contact-form,.video-empty{
+  border-radius:18px;
+  overflow:hidden;
+}
+.academic-card-top,.academic-reader-toolbar,.academic-reader-footer,
+.site-footer,.footer-inner,.contact-form input,.contact-form textarea,
+.contact-form select,.form-control,.software-preview,.project-image,
+.video-thumb{
+  border-color:rgba(160,213,245,.2)!important;
+}
+.academic-cover,.academic-cover-sheet,.project-image,.video-thumb,
+.software-preview,.video-player-wrap{
+  background:linear-gradient(145deg,rgba(38,83,116,.48),rgba(5,17,32,.82))!important;
+}
+button,.button-primary,.button-secondary,.academic-read-button,
+.academic-download-button,.contact-submit,.filter-button{
+  border:1px solid rgba(142,221,249,.34)!important;
+  border-radius:999px;
+  box-shadow:0 7px 24px rgba(0,8,24,.2),inset 0 1px 0 rgba(255,255,255,.13);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+button:hover,.button-primary:hover,.button-secondary:hover,
+.academic-read-button:hover,.academic-download-button:hover,
+.contact-submit:hover,.filter-button:hover{
+  border-color:rgba(101,225,255,.72)!important;
+  box-shadow:0 10px 28px rgba(18,151,211,.18),inset 0 1px 0 rgba(255,255,255,.18);
+}
+input,textarea,select{
+  background:rgba(3,14,28,.72)!important;
+  color:#f4f8ff!important;
+  border:1px solid rgba(159,206,236,.28)!important;
+  border-radius:12px;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+input::placeholder,textarea::placeholder{color:#b4c5d8!important;opacity:1}
+input:focus-visible,textarea:focus-visible,select:focus-visible,
+a:focus-visible,button:focus-visible{
+  outline:2px solid #7be8ff!important;
+  outline-offset:3px;
+}
+p,.muted,.section-heading>p,.academic-card-copy>p,
+.video-card p,.service-card p,.testimonial-card p{
+  color:#c4d2e3;
+}
+.eyebrow,.academic-type,.academic-intro,.video-card-meta,
+.skill-tags span,.academic-tags span,.project-tags span{
+  color:#8cecff;
+}
+.academic-tags span,.skill-tags span,.project-tags span{
+  background:rgba(67,167,210,.1);
+  border:1px solid rgba(126,213,244,.24);
+  border-radius:999px;
+}
+.academic-reader-backdrop,.lightbox-backdrop{
+  background:rgba(2,9,19,.78)!important;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.academic-reader{
+  background:rgba(9,24,42,.96)!important;
+}
+.academic-paper{
+  color:#172438!important;
+  background:#f7f9fc!important;
+  border-radius:8px;
+}
+.academic-paper p,.academic-paper h1,.academic-paper h2{color:#172438!important}
+.video-card video{background:#020914}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-header,.project-card,.software-card,.academic-card,.video-card,
+  .service-card,.testimonial-card,.journey-card,.contact-form,.video-empty{
+    background:rgba(9,25,44,.97)!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  .site-header,.project-card,.software-card,.academic-card,.video-card,
+  .service-card,.testimonial-card,.journey-card,.contact-form,.video-empty{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    background:rgba(8,22,39,.98)!important;
+  }
+}
