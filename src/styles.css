@@ -466,3 +466,37 @@ p,.muted,.section-heading>p,.academic-card-copy>p,
     background:rgba(29,31,35,.98)!important;
   }
 }
+
+
+/* Fix overlapping availability copy in the hero */
+.hero-meta{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  max-width:100%;
+  min-height:24px;
+  padding:7px 12px;
+  margin-top:34px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  background:rgba(30,32,36,.72);
+  color:#c5c8ce!important;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.5;
+  letter-spacing:.0;
+  white-space:normal;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+}
+.hero-meta::before,.hero-meta::after{content:none!important;display:none!important}
+.hero-meta .status-dot{display:inline-block;position:relative;flex:0 0 7px;width:7px;height:7px;margin:0}
+.hero-bottom{z-index:1;pointer-events:none}
+@media(max-width:600px){
+  .hero-meta{margin-top:24px;max-width:100%;font-size:10px;line-height:1.45;padding:7px 10px;border-radius:14px}
+}
